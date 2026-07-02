@@ -1,0 +1,193 @@
+/* Web fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark futuristic neon theme */
+    --background: 222 47% 5%;
+    --foreground: 180 100% 92%;
+
+    --card: 222 45% 8%;
+    --card-foreground: 180 100% 92%;
+
+    --popover: 222 45% 7%;
+    --popover-foreground: 180 100% 92%;
+
+    --primary: 188 100% 50%;        /* neon cyan */
+    --primary-foreground: 222 47% 5%;
+
+    --secondary: 222 40% 14%;
+    --secondary-foreground: 180 100% 92%;
+
+    --muted: 222 35% 12%;
+    --muted-foreground: 192 30% 65%;
+
+    --accent: 142 100% 50%;         /* neon green */
+    --accent-foreground: 222 47% 5%;
+
+    --destructive: 350 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 45 100% 55%;
+    --warning-foreground: 222 47% 5%;
+
+    --border: 188 80% 22%;
+    --input: 222 40% 14%;
+    --ring: 188 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Neon brand tokens */
+    --neon-cyan: 188 100% 50%;
+    --neon-green: 142 100% 50%;
+    --neon-blue: 215 100% 60%;
+    --neon-pink: 320 100% 60%;
+    --neon-amber: 38 100% 55%;
+    --neon-red: 350 100% 60%;
+
+    /* Gradients */
+    --gradient-hero: radial-gradient(ellipse at top, hsl(188 100% 50% / 0.18), transparent 60%),
+                     radial-gradient(ellipse at bottom right, hsl(142 100% 50% / 0.12), transparent 55%),
+                     linear-gradient(180deg, hsl(222 47% 6%), hsl(222 47% 4%));
+    --gradient-primary: linear-gradient(135deg, hsl(188 100% 50%), hsl(215 100% 60%));
+    --gradient-accent: linear-gradient(135deg, hsl(142 100% 50%), hsl(188 100% 50%));
+    --gradient-card: linear-gradient(180deg, hsl(222 45% 9%), hsl(222 45% 6%));
+
+    /* Shadows / glows */
+    --glow-cyan: 0 0 20px hsl(188 100% 50% / 0.45), 0 0 40px hsl(188 100% 50% / 0.18);
+    --glow-green: 0 0 18px hsl(142 100% 50% / 0.45), 0 0 36px hsl(142 100% 50% / 0.18);
+    --glow-red: 0 0 18px hsl(350 100% 60% / 0.5), 0 0 36px hsl(350 100% 60% / 0.2);
+    --shadow-elegant: 0 12px 40px -12px hsl(188 100% 50% / 0.35);
+
+    /* Sidebar */
+    --sidebar-background: 222 50% 4%;
+    --sidebar-foreground: 192 40% 78%;
+    --sidebar-primary: 188 100% 50%;
+    --sidebar-primary-foreground: 222 47% 5%;
+    --sidebar-accent: 222 40% 10%;
+    --sidebar-accent-foreground: 188 100% 60%;
+    --sidebar-border: 188 60% 18%;
+    --sidebar-ring: 188 100% 50%;
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+    background:
+      radial-gradient(circle at 10% 0%, hsl(188 100% 50% / 0.08), transparent 40%),
+      radial-gradient(circle at 90% 100%, hsl(142 100% 50% / 0.06), transparent 45%),
+      hsl(var(--background));
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Orbitron', 'JetBrains Mono', system-ui, sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .text-neon-cyan { color: hsl(var(--neon-cyan)); text-shadow: 0 0 8px hsl(var(--neon-cyan) / 0.7); }
+  .text-neon-green { color: hsl(var(--neon-green)); text-shadow: 0 0 8px hsl(var(--neon-green) / 0.7); }
+  .text-neon-red { color: hsl(var(--neon-red)); text-shadow: 0 0 8px hsl(var(--neon-red) / 0.7); }
+  .text-neon-amber { color: hsl(var(--neon-amber)); text-shadow: 0 0 8px hsl(var(--neon-amber) / 0.7); }
+
+  .glow-cyan { box-shadow: var(--glow-cyan); }
+  .glow-green { box-shadow: var(--glow-green); }
+  .glow-red { box-shadow: var(--glow-red); }
+
+  .panel {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border) / 0.6);
+    border-radius: var(--radius);
+    backdrop-filter: blur(8px);
+  }
+
+  .panel-hover {
+    transition: var(--transition-smooth);
+  }
+  .panel-hover:hover {
+    border-color: hsl(var(--primary) / 0.6);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-2px);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .scanline::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      transparent 0%,
+      hsl(var(--primary) / 0.08) 50%,
+      transparent 100%
+    );
+    background-size: 100% 8px;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    animation: scan 6s linear infinite;
+  }
+}
+
+@keyframes scan {
+  0% { background-position: 0 -100%; }
+  100% { background-position: 0 100%; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.6); }
+  50% { box-shadow: 0 0 0 12px hsl(var(--primary) / 0); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.85; }
+  47% { opacity: 1; }
+  60% { opacity: 0.92; }
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes blink-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.35);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.6); }
+
+
+
+@layer base {
+  body {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
